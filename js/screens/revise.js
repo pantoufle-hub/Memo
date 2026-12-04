@@ -1,0 +1,101 @@
+// Révision : Ready ? → 1 Mémoriser → 2 Rappel d'avant → 3 Rappel d'aujourd'hui → 4 Correction → 5 Fin
+import { icon } from '../icons.js';
+import { el, esc, backBtn, shake, onDoubleTap, editWord } from '../ui.js';
+import { store } from '../store.js';
+import { pickSession, grade } from '../revision.js';
+
+const attrs = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
+
+export default function revise({ home }) {
+  const root = el(`<section class="screen"></section>`);
+  const words = pickSession();
+  const before = store.lastSession();
+  let recall = [];      // mots d'aujourd'hui à rappeler (hors « à compléter »)
+  const missed = [];
+
+  const step = (html, onNext, btn = 'next') => {
+    root.innerHTML = `${html}<div class="foot"><button class="go" aria-label="Suivant">${icon(btn, 32)}</button></div>`;
+    root.querySelector('.foot .go').onclick = onNext;
+  };
+
+  // 0. Ready ?
+  function ready() {
+    root.innerHTML = `
+      <div class="bar">${backBtn()}</div>
+      <p class="big ready">Ready ?</p>
+      <button class="go" aria-label="Commencer">${icon('next', 32)}</button>`;
+    root.querySelector('[data-back]').onclick = home;
+    root.querySelector('.go').onclick = memorize;
+  }
+
+  // 1. Mémoriser (les mots sans traduction doivent être complétés)
+  function memorize() {
+    const todo = new Set(words.filter((w) => !w.fr).map((w) => w.id));
+    const pairs = () => words.map((w) => `
+      <div class="pair" data-id="${w.id}">
+        <span class="en">${esc(w.en)}</span>
+        ${todo.has(w.id)
+          ? `<span><input class="fill" data-id="${w.id}" placeholder="Français" ${attrs}></span>`
+          : `<span class="fr">${esc(w.fr)}</span>`}
+      </div>`).join('');
+    step(`<h1 class="title">Mémorise ces mots :</h1><div class="pairs">${pairs()}</div>`, () => {
+      const fills = [...root.querySelectorAll('.fill')];
+      const empty = fills.filter((f) => !f.value.trim());
+      if (empty.length) return empty.forEach(shake);
+      fills.forEach((f) => store.update(f.dataset.id, { fr: f.value }));
+      recall = words.filter((w) => !todo.has(w.id));
+      before.length ? recallStep(before, 'Et les mots de la dernière session ?', today) : today();
+    });
+    // Double-tap pour corriger un mot
+    onDoubleTap(root.querySelector('.pairs'), '.pair', (p) => {
+      if (todo.has(p.dataset.id)) return;
+      editWord(p.dataset.id, () => {
+        const i = words.findIndex((w) => w.id === p.dataset.id);
+        const w = store.get(p.dataset.id);
+        if (w) words[i] = w; else words.splice(i, 1);
+        root.querySelector('.pairs').innerHTML = pairs();
+      });
+    });
+  }
+
+  const today = () => recallStep(recall, 'Maintenant les mots d’aujourd’hui :', correction);
+
+  // 2 et 3. Rappel : réécrire les mots anglais, dans n'importe quel ordre
+  function recallStep(list, title, next) {
+    const blanks = list.map(() => `<input class="blank" ${attrs} enterkeyhint="next">`).join('');
+    step(`<h1 class="title">${title}</h1><div class="pairs recall">${blanks}</div>`, () => {
+      const answers = [...root.querySelectorAll('.blank')].map((i) => i.value);
+      const res = grade(list, answers);
+      res.passed.forEach((w) => store.record(w.id, true));
+      res.missed.forEach((m) => store.record(m.word.id, false));
+      missed.push(...res.missed);
+      next();
+    }, 'check');
+    const inputs = [...root.querySelectorAll('.blank')];
+    inputs.forEach((inp, i) => inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); (inputs[i + 1] || inp).focus(); if (!inputs[i + 1]) inp.blur(); }
+    }));
+    inputs[0]?.focus();
+  }
+
+  // 4. Correction : seulement les mots ratés
+  function correction() {
+    store.setLastSession(recall.map((w) => w.id));
+    if (!missed.length) return end();
+    const rows = missed.map(({ word, answer }) => `
+      <div class="fix">
+        <span><span class="wrong">${esc(answer || '…')}</span><br><span class="en">${esc(word.en)}</span></span>
+        <span><br><span class="fr">${esc(word.fr)}</span></span>
+      </div>`).join('');
+    step(`<h1 class="title">Petite correction</h1><div class="pairs">${rows}</div>`, end);
+  }
+
+  // 5. Fin, retour à l'accueil après 2 s
+  function end() {
+    root.innerHTML = `<div class="end"><p class="big">See you soooon !</p></div>`;
+    setTimeout(home, 2000);
+  }
+
+  ready();
+  return root;
+}
