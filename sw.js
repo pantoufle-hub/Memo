@@ -1,5 +1,5 @@
 // Hors ligne : on garde une copie des fichiers. Changer VERSION à chaque mise à jour.
-const VERSION = 'memo-1.8';
+const VERSION = 'memo-1.9';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest', 'fonts/inter.woff2',
   'js/app.js', 'js/store.js', 'js/revision.js', 'js/icons.js', 'js/ui.js',
@@ -9,7 +9,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -24,7 +24,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request)
+    // no-cache : on redemande toujours au serveur s'il y a du nouveau (sinon GitHub garde l'ancienne version 10 min)
+    fetch(e.request, { cache: 'no-cache' })
       .then((res) => {
         const copy = res.clone();
         caches.open(VERSION).then((c) => c.put(e.request, copy));

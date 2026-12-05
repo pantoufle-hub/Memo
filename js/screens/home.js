@@ -1,7 +1,7 @@
 import { icon } from '../icons.js';
 import { el } from '../ui.js';
 
-export const VERSION = '1.8'; // à changer à chaque mise en ligne, avec sw.js
+export const VERSION = '1.9'; // à changer à chaque mise en ligne, avec sw.js
 
 export default function home({ go }) {
   const node = el(`
