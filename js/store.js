@@ -67,7 +67,7 @@ export const store = {
     save();
   },
 
-  lastSession: () => data.lastSession.map(store.get).filter((w) => w && w.status !== 'learned'),
+  lastSession: () => data.lastSession.map(store.get).filter(Boolean),
   setLastSession(ids) {
     data.lastSession = ids;
     save();

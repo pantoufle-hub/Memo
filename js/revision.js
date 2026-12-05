@@ -30,6 +30,9 @@ export function pickSession() {
   base.filter((w) => w.fr && w.status === 'new').sort((a, b) => b.created - a.created).forEach(take);
   shuffle(base.filter((w) => w.status === 'review')).forEach(take);
   shuffle(base).forEach(take);
+  // Toujours 5 mots : on complète avec des mots appris (étoilés) pris au hasard
+  shuffle(store.words().filter((w) => w.status === 'learned' && !last.has(w.id))).forEach(take);
+  shuffle(store.words().filter((w) => w.status === 'learned')).forEach(take);
 
   return shuffle(picked);
 }

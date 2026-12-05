@@ -86,7 +86,9 @@ export default function revise({ home }) {
     const body = hints
       ? list.map((w) => `<div class="pair"><span>${input}</span><span class="fr">${esc(cap(w.fr))}</span></div>`).join('')
       : list.map(() => input).join('');
-    step(`<h1 class="title">${title}</h1><div class="pairs ${hints ? '' : 'recall'}">${body}</div>`, () => {
+    // Indice du jour : les mots français mélangés, sur une ligne, sous la consigne
+    const clue = hints ? '' : `<p class="clue">${shuffle(list).map((w) => `<span>${esc(cap(w.fr))}</span>`).join('<i>•</i>')}</p>`;
+    step(`<h1 class="title">${title}</h1>${clue}<div class="pairs ${hints ? '' : 'recall'}">${body}</div>`, () => {
       const answers = [...root.querySelectorAll('.blank')].map((i) => i.value);
       const res = hints ? gradeRows(list, answers) : grade(list, answers);
       res.passed.forEach((w) => pending.push(() => store.record(w.id, true)));
@@ -105,7 +107,7 @@ export default function revise({ home }) {
   function correction() {
     pending.forEach((save) => save());
     store.setLastSession(recall.map((w) => w.id));
-    if (!missed.length) return end();
+    if (!missed.length) return perfect();
     const rows = missed.map(({ word, answer }) => `
       <div class="fix">
         <span><span class="wrong">${esc(answer || '…')}</span><br><span class="en">${esc(cap(word.en))}</span></span>
@@ -115,6 +117,12 @@ export default function revise({ home }) {
   }
 
   // 5. Fin, retour à l'accueil après 2 s
+  // Sans faute : « Perfect! » 1 s, puis la page de fin
+  function perfect() {
+    root.innerHTML = `<div class="end"><p class="big">Perfect!</p></div>`;
+    setTimeout(end, 1000);
+  }
+
   function end() {
     root.innerHTML = `<div class="end"><p class="big">See you soooon !</p></div>`;
     setTimeout(home, 2000);

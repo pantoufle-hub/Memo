@@ -65,7 +65,7 @@ input:focus, textarea:focus { outline: none; }
 /* + rond décalé vers le haut pour le mettre en avant (maquette) */
 .home-row button[data-to=add] { transform: translateY(-11px); }
 .version { position: absolute; left: var(--side); bottom: calc(var(--bottom) + 14px); font-size: 11px; color: var(--line); }
-.home-gear { position: absolute; right: 8px; bottom: var(--bottom); }
+.home-gear { opacity: .5;  position: absolute; right: 8px; bottom: var(--bottom); }
 
 /* ---------- Ajout ---------- */
 .form { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 22vh; }
@@ -136,6 +136,9 @@ input:focus, textarea:focus { outline: none; }
 .ready + .go { margin-top: 64px; }
 .go { align-self: center; }
 .go svg { color: var(--fr); }
+.clue { text-align: center; font-size: 14px; color: var(--fr); margin: 10px var(--side) 0; line-height: 1.5; }
+.clue span { white-space: nowrap; }
+.clue i { font-style: normal; font-size: 9px; opacity: .6; margin: 0 8px; vertical-align: 1px; }
 .pairs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; padding: 13vh 0 16px; gap: 22px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; font-weight: 700; min-height: 40px; }
 .pair > :first-child { text-align: right; }
