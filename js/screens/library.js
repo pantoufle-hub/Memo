@@ -47,7 +47,7 @@ export default function library({ go }) {
         html += `<h2 class="sec" data-letter="${letter}">${letter}</h2>`;
         current = letter;
       }
-      const cell = (lang) => `<span class="${lang}">${esc(cap(w[lang]) || '…')}</span>`;
+      const cell = (lang) => `<span class="${lang}" lang="${lang}">${esc(cap(w[lang]) || '…')}</span>`;
       html += `<div class="row" data-id="${w.id}">
         ${cell(sortBy).replace('class="', 'class="a ')}
         <span class="star">${w.status === 'learned' ? icon('star', 14) : ''}</span>
@@ -55,6 +55,16 @@ export default function library({ go }) {
       </div>`;
     }
     list.innerHTML = html;
+    requestAnimationFrame(fitLongWords); // mesuré une fois affiché
+  }
+
+  // Mots longs : d'abord 16 pt, puis 2 lignes si ça ne tient toujours pas
+  function fitLongWords() {
+    for (const c of list.querySelectorAll('.row .a, .row .b')) {
+      if (c.scrollWidth <= c.clientWidth) continue;
+      c.classList.add('small');
+      if (c.scrollWidth > c.clientWidth) c.classList.add('wrap');
+    }
   }
 
   // Index A–Z : toucher ou glisser pour aller à une lettre

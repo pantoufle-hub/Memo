@@ -96,12 +96,18 @@ input:focus, textarea:focus { outline: none; }
 }
 .row {
   display: grid; grid-template-columns: 1fr 68px 1fr; align-items: center;
-  height: 40px;
+  min-height: 40px; padding: 4px 0;
 }
 /* Axe central : colonne gauche alignée à droite, colonne droite à gauche */
 .row .a { text-align: right; }
 .row .b { text-align: left; }
 .row .a, .row .b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .small { font-size: 16px; }
+/* 2 lignes au plus, interlignage serré mais lisible pour un répertoire */
+.row .wrap {
+  white-space: normal; line-height: 1.25; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
 .en { color: var(--ink); }
 .fr { color: var(--fr); }
 .row .star { color: var(--field); display: flex; justify-content: center; }
