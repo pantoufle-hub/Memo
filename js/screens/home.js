@@ -2,7 +2,7 @@ import { icon } from '../icons.js';
 import { el } from '../ui.js';
 import { canRevise } from '../revision.js';
 
-export const VERSION = '1.6'; // à changer à chaque mise en ligne, avec sw.js
+export const VERSION = '1.7'; // à changer à chaque mise en ligne, avec sw.js
 
 export default function home({ go }) {
   const node = el(`

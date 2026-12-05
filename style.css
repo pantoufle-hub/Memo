@@ -145,7 +145,8 @@ input:focus, textarea:focus { outline: none; }
 .fix { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-weight: 700; line-height: 1.15; }
 .fix > :first-child { text-align: right; }
 .wrong { color: var(--red); }
-.foot { flex: none; display: flex; justify-content: center; padding-top: 8px; }
+.foot { flex: none; display: flex; justify-content: center; padding-top: 8px; position: relative; }
+.quit { position: absolute; left: 8px; bottom: 0; opacity: .5; }
 
 .end { flex: 1; display: flex; align-items: center; justify-content: center; }
 

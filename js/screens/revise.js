@@ -8,14 +8,18 @@ const attrs = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellch
 
 export default function revise({ home }) {
   const root = el(`<section class="screen"></section>`);
-  const words = pickSession();
+  const words = pickSession().map((w) => ({ ...w })); // copies : rien ne touche la bibliothèque avant la fin
   const before = store.lastSession();
   let recall = [];      // mots d'aujourd'hui à rappeler (hors « à compléter »)
   const missed = [];
+  // Rien n'est enregistré avant la correction : si on quitte avec la maison, tout est ignoré
+  const pending = [];
 
-  const step = (html, onNext, btn = 'next') => {
-    root.innerHTML = `${html}<div class="foot"><button class="go" aria-label="Suivant">${icon(btn, 32)}</button></div>`;
+  const step = (html, onNext, btn = 'next', quit = true) => {
+    const homeBtn = quit ? `<button class="quit" aria-label="Annuler la révision">${icon('home', 28)}</button>` : '';
+    root.innerHTML = `${html}<div class="foot">${homeBtn}<button class="go" aria-label="Suivant">${icon(btn, 32)}</button></div>`;
     root.querySelector('.foot .go').onclick = onNext;
+    if (quit) root.querySelector('.quit').onclick = home;
   };
 
   // 0. Ready ?
@@ -42,7 +46,11 @@ export default function revise({ home }) {
       const fills = [...root.querySelectorAll('.fill')];
       const empty = fills.filter((f) => !f.value.trim());
       if (empty.length) return empty.forEach(shake);
-      fills.forEach((f) => store.update(f.dataset.id, { fr: f.value }));
+      fills.forEach((f) => {
+        const w = words.find((x) => x.id === f.dataset.id);
+        w.fr = f.value; // affiché tout de suite, enregistré seulement à la fin
+        pending.push(() => store.update(w.id, { fr: f.value }));
+      });
       recall = words.filter((w) => !todo.has(w.id));
       before.length ? recallStep(before, 'Et les mots de la dernière session ?', today, true) : today();
     });
@@ -52,7 +60,7 @@ export default function revise({ home }) {
       editWord(p.dataset.id, () => {
         const i = words.findIndex((w) => w.id === p.dataset.id);
         const w = store.get(p.dataset.id);
-        if (w) words[i] = w; else words.splice(i, 1);
+        if (w) words[i] = { ...w }; else words.splice(i, 1);
         root.querySelector('.pairs').innerHTML = pairs();
       });
     });
@@ -72,8 +80,8 @@ export default function revise({ home }) {
     step(`<h1 class="title">${title}</h1><div class="pairs ${hints ? '' : 'recall'}">${body}</div>`, () => {
       const answers = [...root.querySelectorAll('.blank')].map((i) => i.value);
       const res = hints ? gradeRows(list, answers) : grade(list, answers);
-      res.passed.forEach((w) => store.record(w.id, true));
-      res.missed.forEach((m) => store.record(m.word.id, false));
+      res.passed.forEach((w) => pending.push(() => store.record(w.id, true)));
+      res.missed.forEach((m) => pending.push(() => store.record(m.word.id, false)));
       missed.push(...res.missed);
       next();
     }, 'check');
@@ -86,6 +94,7 @@ export default function revise({ home }) {
 
   // 4. Correction : seulement les mots ratés
   function correction() {
+    pending.forEach((save) => save());
     store.setLastSession(recall.map((w) => w.id));
     if (!missed.length) return end();
     const rows = missed.map(({ word, answer }) => `
@@ -93,7 +102,7 @@ export default function revise({ home }) {
         <span><span class="wrong">${esc(answer || '…')}</span><br><span class="en">${esc(cap(word.en))}</span></span>
         <span><br><span class="fr">${esc(cap(word.fr))}</span></span>
       </div>`).join('');
-    step(`<h1 class="title">Petite correction</h1><div class="pairs">${rows}</div>`, end);
+    step(`<h1 class="title">Petite correction</h1><div class="pairs">${rows}</div>`, end, 'next', false);
   }
 
   // 5. Fin, retour à l'accueil après 2 s

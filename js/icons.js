@@ -23,10 +23,14 @@ const SWAP = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 77 77
   <g stroke="#5a5a5e"><polyline points="24.06 33.69 14.44 24.06 24.06 14.44"/><line x1="62.56" y1="24.06" x2="14.44" y2="24.06"/></g>
 </svg>`;
 
+// Maison (fournie par Pantoufle), trait épaissi comme les autres icônes de navigation
+const HOME = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40,216H216V120a8,8,0,0,0-2.34-5.66l-80-80a8,8,0,0,0-11.32,0l-80,80A8,8,0,0,0,40,120Z"/></svg>`;
+
 export function icon(name, size = 32) {
   if (name === 'book')
     return `<svg width="${size}" height="${size}" viewBox="0 0 74.75 74.75" fill="currentColor" aria-hidden="true">${BOOK}</svg>`;
   if (name === 'swap') return SWAP(size);
+  if (name === 'home') return HOME(size);
   const d = `<path d="${P[name]}"/>`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${d}</svg>`;
 }
