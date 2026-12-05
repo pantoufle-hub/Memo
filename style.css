@@ -56,8 +56,6 @@ input:focus, textarea:focus { outline: none; }
 }
 /* Action principale volontairement décalée vers le bas (maquette) */
 .bar .mid { position: absolute; left: 50%; transform: translate(-50%, 8px); }
-.bar .mid svg { transition: transform .45s cubic-bezier(.4, 0, .2, 1); }
-.bar .mid.turned svg { transform: rotate(180deg); }
 
 /* ---------- Accueil ---------- */
 .home-row {
@@ -170,7 +168,7 @@ input:focus, textarea:focus { outline: none; }
 }
 
 #toast {
-  position: fixed; left: 50%; bottom: calc(var(--bottom) + 40px); transform: translateX(-50%);
+  position: fixed; left: 50%; top: calc(var(--top) + 18px); transform: translateX(-50%); white-space: nowrap;
   font-size: 15px; color: var(--fr); opacity: 0; transition: opacity .2s; pointer-events: none;
 }
 #toast.show { opacity: 1; }

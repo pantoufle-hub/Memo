@@ -73,14 +73,23 @@ export default function library({ go }) {
   index.addEventListener('touchmove', jump, { passive: false });
   index.addEventListener('click', jump);
 
-  // La flèche fait un demi-tour : les deux flèches échangent leur place et leur sens
+  // Flèches qui glissent chacune dans leur sens, puis reviennent inversées
   const swap = node.querySelector('[data-swap]');
-  swap.classList.toggle('turned', sortBy === 'fr');
-  swap.onclick = () => {
+  const flip = swap.querySelector('.flip');
+  const top = swap.querySelector('.top');
+  const bot = swap.querySelector('.bot');
+  const setFlip = () => flip.setAttribute('transform', sortBy === 'fr' ? 'translate(77 0) scale(-1 1)' : '');
+  setFlip();
+  const slide = (g, from, to, fadeIn) => g.animate(
+    [{ transform: `translateX(${from}px)`, opacity: fadeIn ? 0 : 1 }, { transform: `translateX(${to}px)`, opacity: fadeIn ? 1 : 0 }],
+    { duration: 160, easing: fadeIn ? 'ease-out' : 'ease-in', fill: 'forwards' }).finished;
+  swap.onclick = async () => {
     sortBy = sortBy === 'en' ? 'fr' : 'en';
-    swap.classList.toggle('turned', sortBy === 'fr');
     render();
     list.scrollTop = 0;
+    await Promise.all([slide(top, 0, -16), slide(bot, 0, 16)]);
+    setFlip();
+    await Promise.all([slide(top, 16, 0, true), slide(bot, -16, 0, true)]);
   };
   node.querySelector('[data-add]').onclick = () => go('add');
   search.oninput = render;

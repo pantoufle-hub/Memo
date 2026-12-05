@@ -19,8 +19,8 @@ const BOOK = '<path d="M63.75,0H11C4.93,0,0,4.93,0,11v52.75c0,6.07,4.93,11,11,11
 
 // Flèche d'échange dessinée par Pantoufle (Asset 2) : français en haut, anglais en bas
 const SWAP = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 77 77" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <g stroke="#1c1c1e"><polyline points="52.94 43.31 62.56 52.94 52.94 62.56"/><line x1="14.44" y1="52.94" x2="62.56" y2="52.94"/></g>
-  <g stroke="#5a5a5e"><polyline points="24.06 33.69 14.44 24.06 24.06 14.44"/><line x1="62.56" y1="24.06" x2="14.44" y2="24.06"/></g>
+  <g class="flip"><g class="bot" stroke="#1c1c1e"><polyline points="52.94 43.31 62.56 52.94 52.94 62.56"/><line x1="14.44" y1="52.94" x2="62.56" y2="52.94"/></g>
+  <g class="top" stroke="#5a5a5e"><polyline points="24.06 33.69 14.44 24.06 24.06 14.44"/><line x1="62.56" y1="24.06" x2="14.44" y2="24.06"/></g></g>
 </svg>`;
 
 // Maison (fournie par Pantoufle), trait épaissi comme les autres icônes de navigation
