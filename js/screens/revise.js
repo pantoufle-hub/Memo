@@ -1,6 +1,6 @@
 // Révision : Ready ? → 1 Mémoriser → 2 Rappel d'avant → 3 Rappel d'aujourd'hui → 4 Correction → 5 Fin
 import { icon } from '../icons.js';
-import { el, esc, backBtn, shake, onDoubleTap, editWord } from '../ui.js';
+import { el, esc, cap, backBtn, shake, onDoubleTap, editWord } from '../ui.js';
 import { store } from '../store.js';
 import { pickSession, grade } from '../revision.js';
 
@@ -33,10 +33,10 @@ export default function revise({ home }) {
     const todo = new Set(words.filter((w) => !w.fr).map((w) => w.id));
     const pairs = () => words.map((w) => `
       <div class="pair" data-id="${w.id}">
-        <span class="en">${esc(w.en)}</span>
+        <span class="en">${esc(cap(w.en))}</span>
         ${todo.has(w.id)
           ? `<span><input class="fill" data-id="${w.id}" placeholder="Français" ${attrs}></span>`
-          : `<span class="fr">${esc(w.fr)}</span>`}
+          : `<span class="fr">${esc(cap(w.fr))}</span>`}
       </div>`).join('');
     step(`<h1 class="title">Mémorise ces mots :</h1><div class="pairs">${pairs()}</div>`, () => {
       const fills = [...root.querySelectorAll('.fill')];
@@ -84,8 +84,8 @@ export default function revise({ home }) {
     if (!missed.length) return end();
     const rows = missed.map(({ word, answer }) => `
       <div class="fix">
-        <span><span class="wrong">${esc(answer || '…')}</span><br><span class="en">${esc(word.en)}</span></span>
-        <span><br><span class="fr">${esc(word.fr)}</span></span>
+        <span><span class="wrong">${esc(answer || '…')}</span><br><span class="en">${esc(cap(word.en))}</span></span>
+        <span><br><span class="fr">${esc(cap(word.fr))}</span></span>
       </div>`).join('');
     step(`<h1 class="title">Petite correction</h1><div class="pairs">${rows}</div>`, end);
   }

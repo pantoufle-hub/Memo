@@ -1,5 +1,5 @@
 // Hors ligne : on garde une copie des fichiers. Changer VERSION à chaque mise à jour.
-const VERSION = 'memo-v2';
+const VERSION = 'memo-v3';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest', 'fonts/inter.woff2',
   'js/app.js', 'js/store.js', 'js/revision.js', 'js/icons.js', 'js/ui.js',

@@ -4,6 +4,9 @@ import { store } from './store.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+// Affichage avec majuscule (le mot reste enregistré tel quel)
+export const cap = (s) => (s ? s[0].toLocaleUpperCase('fr') + s.slice(1) : s);
+
 export function el(html) {
   const t = document.createElement('template');
   t.innerHTML = html.trim();

@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { el, esc, backBtn, onDoubleTap, editWord } from '../ui.js';
+import { el, esc, cap, backBtn, onDoubleTap, editWord } from '../ui.js';
 import { store } from '../store.js';
 import { normalize, stripTo } from '../revision.js';
 
@@ -47,7 +47,7 @@ export default function library({ go }) {
         html += `<h2 class="sec" data-letter="${letter}">${letter}</h2>`;
         current = letter;
       }
-      const cell = (lang) => `<span class="${lang}">${esc(w[lang] || '…')}</span>`;
+      const cell = (lang) => `<span class="${lang}">${esc(cap(w[lang]) || '…')}</span>`;
       html += `<div class="row" data-id="${w.id}">
         ${cell(sortBy).replace('class="', 'class="a ')}
         <span class="star">${w.status === 'learned' ? icon('star', 12) : ''}</span>
