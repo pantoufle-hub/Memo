@@ -73,7 +73,15 @@ export default function library({ go }) {
   index.addEventListener('touchmove', jump, { passive: false });
   index.addEventListener('click', jump);
 
-  node.querySelector('[data-swap]').onclick = () => { sortBy = sortBy === 'en' ? 'fr' : 'en'; render(); list.scrollTop = 0; };
+  // La flèche fait un demi-tour : les deux flèches échangent leur place et leur sens
+  const swap = node.querySelector('[data-swap]');
+  swap.classList.toggle('turned', sortBy === 'fr');
+  swap.onclick = () => {
+    sortBy = sortBy === 'en' ? 'fr' : 'en';
+    swap.classList.toggle('turned', sortBy === 'fr');
+    render();
+    list.scrollTop = 0;
+  };
   node.querySelector('[data-add]').onclick = () => go('add');
   search.oninput = render;
   onDoubleTap(list, '.row', (row) => editWord(row.dataset.id, render));

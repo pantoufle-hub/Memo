@@ -56,6 +56,8 @@ input:focus, textarea:focus { outline: none; }
 }
 /* Action principale volontairement décalée vers le bas (maquette) */
 .bar .mid { position: absolute; left: 50%; transform: translate(-50%, 8px); }
+.bar .mid svg { transition: transform .45s cubic-bezier(.4, 0, .2, 1); }
+.bar .mid.turned svg { transform: rotate(180deg); }
 
 /* ---------- Accueil ---------- */
 .home-row {
@@ -126,6 +128,7 @@ input:focus, textarea:focus { outline: none; }
 .title { font-size: 16px; font-weight: 400; white-space: nowrap; text-align: center; padding: 20px 0 12px; margin: 0 var(--side); border-bottom: 1px solid var(--line); flex: none; }
 .big { font-size: 28px; font-weight: 800; text-align: center; }
 .ready { margin-top: 26vh; }
+.hint { text-align: center; font-size: 16px; color: var(--fr); margin-top: 16px; }
 .ready + .go { margin-top: 64px; }
 .go { align-self: center; }
 .go svg { color: var(--fr); }

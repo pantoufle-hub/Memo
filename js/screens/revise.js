@@ -24,6 +24,15 @@ export default function revise({ home }) {
 
   // 0. Ready ?
   function ready() {
+    // Aucun mot à réviser (bibliothèque vide ou tout est appris)
+    if (!words.length) {
+      root.innerHTML = `
+        <div class="bar">${backBtn()}</div>
+        <p class="big ready">Rien à réviser</p>
+        <p class="hint">Ajoute des mots avec le +</p>`;
+      root.querySelector('[data-back]').onclick = home;
+      return;
+    }
     root.innerHTML = `
       <div class="bar">${backBtn()}</div>
       <p class="big ready">Ready ?</p>

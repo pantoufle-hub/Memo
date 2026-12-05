@@ -12,7 +12,6 @@ export const shuffle = (a) => {
   return a;
 };
 
-export const canRevise = () => store.words().filter((w) => w.status !== 'learned').length >= SESSION_SIZE;
 
 // Surtout les mots récents + 1 au hasard parmi à compléter / mal appris / rotation
 export function pickSession() {
