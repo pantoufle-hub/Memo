@@ -2,7 +2,7 @@ import { icon } from '../icons.js';
 import { el, backBtn, shake } from '../ui.js';
 import { store } from '../store.js';
 
-const attrs = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"';
+const attrs = 'autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="next"';
 
 export default function add() {
   const node = el(`

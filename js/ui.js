@@ -58,8 +58,8 @@ export function editWord(id, onDone) {
           <button data-close aria-label="Fermer">${icon('close', 28)}</button>
           <button data-del aria-label="Supprimer">${icon('trash', 28)}</button>
         </div>
-        <input class="field" name="en" value="${esc(w.en)}" placeholder="Anglais" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-        <input class="field fr" name="fr" value="${esc(w.fr)}" placeholder="Français" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <input class="field" name="en" value="${esc(w.en)}" placeholder="Anglais" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false">
+        <input class="field fr" name="fr" value="${esc(w.fr)}" placeholder="Français" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false">
         <button data-ok aria-label="Valider">${icon('check', 32)}</button>
       </div>
     </div>`);

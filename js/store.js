@@ -3,7 +3,12 @@ const KEY = 'memo.v1';
 
 const empty = () => ({ version: 1, words: [], notes: '', lastSession: [] });
 
+// Majuscule en début de mot, à l'enregistrement
+const cap = (s) => { s = s.trim(); return s ? s[0].toLocaleUpperCase('fr') + s.slice(1) : s; };
+
 let data = load();
+// Mots enregistrés avant la 1.5 : on leur met aussi la majuscule
+data.words.forEach((w) => { w.en = cap(w.en); w.fr = cap(w.fr); });
 
 function load() {
   try {
@@ -26,7 +31,7 @@ export const store = {
   get: (id) => data.words.find((w) => w.id === id),
 
   add(en, fr) {
-    const w = { id: uid(), en: en.trim(), fr: fr.trim(), created: Date.now(), status: 'new', streak: 0 };
+    const w = { id: uid(), en: cap(en), fr: cap(fr), created: Date.now(), status: 'new', streak: 0 };
     data.words.push(w);
     save();
     return w;
@@ -36,8 +41,8 @@ export const store = {
     const w = store.get(id);
     if (!w) return;
     Object.assign(w, fields);
-    w.en = w.en.trim();
-    w.fr = w.fr.trim();
+    w.en = cap(w.en);
+    w.fr = cap(w.fr);
     save();
   },
 
