@@ -160,6 +160,32 @@ input:focus, textarea:focus { outline: none; }
 
 .end { flex: 1; display: flex; align-items: center; justify-content: center; }
 
+/* ---------- Correction (fond rouge) et Perfect (fond vert) : couleurs des maquettes UI V1 ---------- */
+.correction { background: #BF4030; }
+.correction .title { color: #000; font-size: 20px; border-color: #1C1C1E; }
+.correction .pairs { gap: 13px; }
+.correction .fix { gap: 32px; font-weight: 800; line-height: 1.4; }
+.correction .en { color: #1C1C1E; }
+.correction .fr { color: #4D2723; } /* français à 70 % */
+.correction .wrong { color: #A2352B; display: inline-block; animation: jitter 3s .3s infinite; }
+.correction .go svg { color: #6D2E27; }
+/* Les mots faux tremblent un peu, puis se reposent */
+@keyframes jitter {
+  0%, 14%, 100% { transform: translateX(0); }
+  2%, 6%, 10% { transform: translateX(-1.5px) rotate(-1deg); }
+  4%, 8%, 12% { transform: translateX(1.5px) rotate(1deg); }
+}
+
+.perfect { background: #48BC3B; }
+.perfect .big { font-size: 50px; color: #3B912F; animation: pop .6s cubic-bezier(.2, 1.4, .4, 1) both, wiggle .35s .55s; }
+/* Arrivée en zoom puis petite vibration */
+@keyframes pop { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes wiggle {
+  25% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+  75% { transform: rotate(-1.5deg); }
+}
+
 /* ---------- Feuille d'édition ---------- */
 .sheet { position: fixed; inset: 0; z-index: 10; background: rgba(28,28,30,.25); }
 .sheet-card {

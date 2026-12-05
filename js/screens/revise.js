@@ -122,16 +122,19 @@ export default function revise({ home }) {
         <span><br><span class="fr">${esc(cap(word.fr))}</span></span>
       </div>`).join('');
     step(`<h1 class="title">Petite correction</h1><div class="pairs">${rows}</div>`, end, 'next', false);
+    root.classList.add('correction');
   }
 
   // 5. Fin, retour à l'accueil après 2 s
   // Sans faute : « Perfect! » 1 s, puis la page de fin
   function perfect() {
-    root.innerHTML = `<div class="end"><p class="big">Perfect!</p></div>`;
+    root.classList.add('perfect');
+    root.innerHTML = `<div class="end"><p class="big">Perfect !</p></div>`;
     setTimeout(end, 1000);
   }
 
   function end() {
+    root.classList.remove('correction', 'perfect');
     root.innerHTML = `<div class="end"><p class="big">See you soooon !</p></div>`;
     setTimeout(home, 2000);
   }
