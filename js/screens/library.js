@@ -1,7 +1,7 @@
 import { icon } from '../icons.js';
 import { el, esc, backBtn, onDoubleTap, editWord } from '../ui.js';
 import { store } from '../store.js';
-import { normalize } from '../revision.js';
+import { normalize, stripTo } from '../revision.js';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 let sortBy = 'en'; // gardé entre deux visites
@@ -24,12 +24,15 @@ export default function library({ go }) {
   const list = node.querySelector('.list');
   const search = node.querySelector('.search');
 
+  // Tri sans le « to » des verbes : « to borrow » est rangé à B
+  const key = (w) => (w[sortBy] ? (sortBy === 'en' ? stripTo(w.en) : normalize(w.fr)) : '\uffff');
+
   function render() {
     const q = normalize(search.value);
     const other = sortBy === 'en' ? 'fr' : 'en';
     const words = store.words()
       .filter((w) => !q || normalize(w.en).includes(q) || normalize(w.fr).includes(q))
-      .sort((a, b) => (a[sortBy] || '￿').localeCompare(b[sortBy] || '￿', 'fr', { sensitivity: 'base' }));
+      .sort((a, b) => key(a).localeCompare(key(b), 'fr', { sensitivity: 'base' }));
 
     if (!words.length) {
       list.innerHTML = `<p class="empty">${q ? 'Aucun mot trouvé' : 'Aucun mot pour l’instant'}</p>`;
@@ -38,7 +41,7 @@ export default function library({ go }) {
     let html = '';
     let current = null;
     for (const w of words) {
-      const first = normalize(w[sortBy] || '…')[0]?.toUpperCase();
+      const first = key(w)[0]?.toUpperCase();
       const letter = LETTERS.includes(first) ? first : '#';
       if (letter !== current) {
         html += `<h2 class="sec" data-letter="${letter}">${letter}</h2>`;

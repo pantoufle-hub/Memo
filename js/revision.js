@@ -38,6 +38,9 @@ export function pickSession() {
 export const normalize = (s) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
 
+// « to » devant un verbe : facultatif pour le tri et la correction
+export const stripTo = (s) => normalize(s).replace(/^to /, '');
+
 function distance(a, b) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
   for (let j = 1; j <= b.length; j++) d[0][j] = j;
@@ -52,7 +55,7 @@ export function grade(words, answers) {
   const left = [...words];
   const wrong = [];
   for (const a of answers.map((x) => x.trim()).filter(Boolean)) {
-    const i = left.findIndex((w) => normalize(w.en) === normalize(a));
+    const i = left.findIndex((w) => stripTo(w.en) === stripTo(a));
     if (i >= 0) left.splice(i, 1);
     else wrong.push(a);
   }
