@@ -11,7 +11,7 @@ export default function library({ go }) {
     <section class="screen">
       <div class="bar">
         ${backBtn()}
-        <button class="mid" data-swap aria-label="Trier par l'autre langue">${icon('swap', 32)}</button>
+        <button class="mid" data-swap aria-label="Trier par l'autre langue">${icon('swap', 38)}</button>
         <button data-add aria-label="Ajouter">${icon('plus', 32)}</button>
       </div>
       <div class="search-wrap">
