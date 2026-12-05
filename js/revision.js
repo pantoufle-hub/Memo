@@ -3,7 +3,7 @@ import { store } from './store.js';
 
 export const SESSION_SIZE = 5;
 
-const shuffle = (a) => {
+export const shuffle = (a) => {
   a = [...a];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -69,4 +69,11 @@ export function grade(words, answers) {
   }
   const missedIds = new Set(left.map((w) => w.id));
   return { passed: words.filter((w) => !missedIds.has(w.id)), missed };
+}
+
+// Réponses ligne à ligne (rappel avec indice) : chaque champ correspond à un mot
+export function gradeRows(words, answers) {
+  const passed = [], missed = [];
+  words.forEach((w, i) => (stripTo(answers[i] || '') === stripTo(w.en) && answers[i].trim() ? passed.push(w) : missed.push({ word: w, answer: (answers[i] || '').trim() })));
+  return { passed, missed };
 }

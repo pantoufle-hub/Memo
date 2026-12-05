@@ -13,7 +13,7 @@ export function el(html) {
   return t.content.firstElementChild;
 }
 
-export const backBtn = () => `<button data-back aria-label="Retour">${icon('back', 24)}</button>`;
+export const backBtn = () => `<button data-back aria-label="Retour">${icon('back', 32)}</button>`;
 
 let toastTimer;
 export function toast(text) {
@@ -55,8 +55,8 @@ export function editWord(id, onDone) {
     <div class="sheet">
       <div class="sheet-card">
         <div class="bar">
-          <button data-close aria-label="Fermer">${icon('close', 22)}</button>
-          <button data-del aria-label="Supprimer">${icon('trash', 22)}</button>
+          <button data-close aria-label="Fermer">${icon('close', 28)}</button>
+          <button data-del aria-label="Supprimer">${icon('trash', 28)}</button>
         </div>
         <input class="field" name="en" value="${esc(w.en)}" placeholder="Anglais" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         <input class="field fr" name="fr" value="${esc(w.fr)}" placeholder="Français" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">

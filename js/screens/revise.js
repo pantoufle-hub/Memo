@@ -2,7 +2,7 @@
 import { icon } from '../icons.js';
 import { el, esc, cap, backBtn, shake, onDoubleTap, editWord } from '../ui.js';
 import { store } from '../store.js';
-import { pickSession, grade } from '../revision.js';
+import { pickSession, grade, gradeRows, shuffle } from '../revision.js';
 
 const attrs = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
 
@@ -44,7 +44,7 @@ export default function revise({ home }) {
       if (empty.length) return empty.forEach(shake);
       fills.forEach((f) => store.update(f.dataset.id, { fr: f.value }));
       recall = words.filter((w) => !todo.has(w.id));
-      before.length ? recallStep(before, 'Et les mots de la dernière session ?', today) : today();
+      before.length ? recallStep(before, 'Et les mots de la dernière session ?', today, true) : today();
     });
     // Double-tap pour corriger un mot
     onDoubleTap(root.querySelector('.pairs'), '.pair', (p) => {
@@ -60,12 +60,18 @@ export default function revise({ home }) {
 
   const today = () => recallStep(recall, 'Maintenant les mots d’aujourd’hui :', correction);
 
-  // 2 et 3. Rappel : réécrire les mots anglais, dans n'importe quel ordre
-  function recallStep(list, title, next) {
-    const blanks = list.map(() => `<input class="blank" ${attrs} enterkeyhint="next">`).join('');
-    step(`<h1 class="title">${title}</h1><div class="pairs recall">${blanks}</div>`, () => {
+  // 2 et 3. Rappel : réécrire les mots anglais.
+  // Avec indices (session d'avant) : le français est affiché en face de chaque champ.
+  // Sans indice (aujourd'hui) : dans n'importe quel ordre.
+  function recallStep(list, title, next, hints = false) {
+    if (hints) list = shuffle(list);
+    const input = `<input class="blank" ${attrs} enterkeyhint="next">`;
+    const body = hints
+      ? list.map((w) => `<div class="pair"><span>${input}</span><span class="fr">${esc(cap(w.fr))}</span></div>`).join('')
+      : list.map(() => input).join('');
+    step(`<h1 class="title">${title}</h1><div class="pairs ${hints ? '' : 'recall'}">${body}</div>`, () => {
       const answers = [...root.querySelectorAll('.blank')].map((i) => i.value);
-      const res = grade(list, answers);
+      const res = hints ? gradeRows(list, answers) : grade(list, answers);
       res.passed.forEach((w) => store.record(w.id, true));
       res.missed.forEach((m) => store.record(m.word.id, false));
       missed.push(...res.missed);

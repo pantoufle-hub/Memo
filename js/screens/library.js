@@ -11,8 +11,8 @@ export default function library({ go }) {
     <section class="screen">
       <div class="bar">
         ${backBtn()}
-        <button class="mid" data-swap aria-label="Trier par l'autre langue">${icon('swap', 24)}</button>
-        <button data-add aria-label="Ajouter">${icon('plus', 26)}</button>
+        <button class="mid" data-swap aria-label="Trier par l'autre langue">${icon('swap', 32)}</button>
+        <button data-add aria-label="Ajouter">${icon('plus', 32)}</button>
       </div>
       <div class="search-wrap">
         ${icon('search', 14)}
@@ -50,7 +50,7 @@ export default function library({ go }) {
       const cell = (lang) => `<span class="${lang}">${esc(cap(w[lang]) || '…')}</span>`;
       html += `<div class="row" data-id="${w.id}">
         ${cell(sortBy).replace('class="', 'class="a ')}
-        <span class="star">${w.status === 'learned' ? icon('star', 12) : ''}</span>
+        <span class="star">${w.status === 'learned' ? icon('star', 14) : ''}</span>
         ${cell(other).replace('class="', 'class="b ')}
       </div>`;
     }
