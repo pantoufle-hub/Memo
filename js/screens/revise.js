@@ -87,7 +87,10 @@ export default function revise({ home }) {
       ? list.map((w) => `<div class="pair"><span>${input}</span><span class="fr">${esc(cap(w.fr))}</span></div>`).join('')
       : list.map(() => input).join('');
     // Indice du jour : les mots français mélangés, sur une ligne, sous la consigne
-    const clue = hints ? '' : `<p class="clue">${shuffle(list).map((w) => `<span>${esc(cap(w.fr))}</span>`).join('<i>•</i>')}</p>`;
+    // Une seule ligne ; si elle dépasse la largeur de la consigne : 2 lignes (3 mots puis le reste)
+    const fr = shuffle(list).map((w) => `<span>${esc(cap(w.fr))}</span>`);
+    const line = (a) => `<span class="clue-line">${a.join('<i>•</i>')}</span>`;
+    const clue = hints ? '' : `<p class="clue">${line(fr)}</p>`;
     step(`<h1 class="title">${title}</h1>${clue}<div class="pairs ${hints ? '' : 'recall'}">${body}</div>`, () => {
       const answers = [...root.querySelectorAll('.blank')].map((i) => i.value);
       const res = hints ? gradeRows(list, answers) : grade(list, answers);
@@ -96,6 +99,11 @@ export default function revise({ home }) {
       missed.push(...res.missed);
       next();
     }, 'check');
+    const clueEl = root.querySelector('.clue');
+    if (clueEl && clueEl.scrollWidth > clueEl.clientWidth) {
+      const half = Math.ceil(fr.length / 2);
+      clueEl.innerHTML = line(fr.slice(0, half)) + line(fr.slice(half));
+    }
     const inputs = [...root.querySelectorAll('.blank')];
     inputs.forEach((inp, i) => inp.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); (inputs[i + 1] || inp).focus(); if (!inputs[i + 1]) inp.blur(); }
